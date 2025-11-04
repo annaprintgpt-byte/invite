@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Приглашение на день рождения</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: #134e4a; /* зелёный фон */
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    video {
+      width: 90%;
+      max-width: 420px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 90%;
+      max-width: 320px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 24px;
+      background-color: #facc15; /* золотистая кнопка */
+      color: #134e4a;
+      border: none;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #fde047;
+      transform: translateY(-2px);
+    }
+
+    .thankyou {
+      display: none;
+      font-size: 1.2rem;
+      margin-top: 20px;
+      color: #facc15;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Приглашение на день рождения</h1>
+  <video controls>
+    <source src="Gold and Green Elegant Wedding Invitation Mobile Video.mp4" type="video/mp4" />
+    Ваш браузер не поддерживает видео.
+  </video>
+
+  <form id="rsvpForm" action="https://formsubmit.co/your@email.com" method="POST">
+    <input type="text" name="Имя" placeholder="Введите ваше имя" required />
+    <button type="submit">Подтвердить участие</button>
+  </form>
+
+  <div class="thankyou" id="thankyouMsg">Спасибо, ждём вас! 🎉</div>
+
+  <script>
+    const form = document.getElementById('rsvpForm');
+    const thankyouMsg = document.getElementById('thankyouMsg');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const formData = new FormData(form);
+      fetch(form.action, { method: 'POST', body: formData })
+        .then(response => {
+          form.style.display = 'none';
+          thankyouMsg.style.display = 'block';
+        })
+        .catch(error => alert('Ошибка при отправке. Попробуйте снова.'));
+    });
+  </script>
+</body>
+</html>
